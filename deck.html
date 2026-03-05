@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Go Programming Language — Full Lecture</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- CHROME TOP BAR -->
+<div id="chrome">
+  <div class="chrome-left">
+    <span class="chrome-logo">Go Lang</span>
+    <span class="chrome-sep">|</span>
+    <span class="chrome-section" id="section-label">Intro</span>
+  </div>
+  <div class="chrome-center" id="slide-counter">1 / 1</div>
+  <div class="chrome-right">
+    <span class="nav-hint">← → keys &nbsp;|&nbsp; F = fullscreen</span>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div id="progress-wrap"><div id="progress-bar" style="width:2%"></div></div>
+
+<!-- SLIDE VIEWPORT -->
+<div id="viewport">
+<div id="track">
+
+
+<!-- ══════════════════════════════════════
+  SECTION 0 — TITLE & ABOUT GO
+══════════════════════════════════════ -->
+
+<!-- SLIDE 1: MAIN TITLE -->
+<div class="slide slide-title active" data-section="About Go">
+  <div class="title-eyebrow fade-1">Welcome to the World of</div>
+  <h1 class="fade-2"><span class="go-accent">Go</span><br/>Programming<br/>Language 🐹</h1>
+  <p class="title-sub fade-3">Fast. Simple. Built for the real world.<br/>Made by legends. Used by billions of requests per day.</p>
+  <div class="title-badges fade-4">
+    <span class="badge-pill">🚀 Compiled</span>
+    <span class="badge-pill">🧵 Concurrent</span>
+    <span class="badge-pill">🗑️ Garbage Collected</span>
+    <span class="badge-pill">📦 Statically Typed</span>
+    <span class="badge-pill">🌐 Open Source</span>
+  </div>
+</div>
+
+<!-- SLIDE 2: WHO MADE GO -->
+<div class="slide" data-section="About Go">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">The Origin Story</div>
+      <h2>Who Created Go?</h2>
+      <p class="sub">Three legends at Google, sick of waiting for C++ to compile ☕</p>
+    </div>
+    <div class="creator-grid fade-2">
+      <div class="creator-card">
+        <div class="creator-avatar">👨‍💻</div>
+        <div class="creator-name">Rob Pike</div>
+        <div class="creator-role">Co-Creator · Google</div>
+        <div class="creator-fact">Co-creator of Unix, Plan 9, and UTF-8. Basically responsible for how computers talk to each other. No big deal.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-avatar">🧙‍♂️</div>
+        <div class="creator-name">Ken Thompson</div>
+        <div class="creator-role">Co-Creator · Google</div>
+        <div class="creator-fact">Created the original Unix operating system and the B programming language (C's daddy). Turing Award winner. Legend status: ✅</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-avatar">🔬</div>
+        <div class="creator-name">Robert Griesemer</div>
+        <div class="creator-role">Co-Creator · Google</div>
+        <div class="creator-fact">Worked on the Java HotSpot VM and V8 (the JavaScript engine in Chrome). Basically made JavaScript fast. You're welcome, web.</div>
+      </div>
+    </div>
+    <div class="highlight-box fade-3" style="margin-top:1rem">
+      <div class="hb-icon">📅</div>
+      <div class="hb-text">Go was <strong>announced in 2009</strong> and released as <strong>open source in 2012</strong>. It was designed at Google while waiting for C++ programs to compile. That's not a joke. They literally started designing a language because build times were too long.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: WHY GO EXISTED -->
+<div class="slide" data-section="About Go">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip red">The Problem</div>
+      <h2>Why Did Go Need to Exist?</h2>
+      <p class="sub">Every language had a fatal flaw. Go set out to fix them all.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="col">
+        <div class="card accent-red" style="margin-bottom:0.8rem">
+          <h4>🐢 C++ — The Speed Demon with Issues</h4>
+          <p>Fast to run, but <strong>agonizingly slow to compile</strong>. Syntax so complex it takes years to master. Memory management? That's your problem. Have fun with segfaults!</p>
+        </div>
+        <div class="card accent-red">
+          <h4>☕ Java — The Verbose One</h4>
+          <p>You need to write <code>public static void main(String[] args)</code> just to say hello. Massive boilerplate. Startup times that could age you. Runs everywhere, slowly.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card accent-yellow" style="margin-bottom:0.8rem">
+          <h4>🐍 Python — The Lovable Slowpoke</h4>
+          <p>Beautiful to write, <strong>painfully slow to run</strong> at scale. Dynamic typing means bugs you only find at runtime. GIL prevents true parallelism. Still love it though. 😅</p>
+        </div>
+        <div class="card accent-green">
+          <h4>🐹 Go — The Fix</h4>
+          <p>Compiles in <strong>seconds</strong>. Syntax simpler than Python. Concurrency built-in. Memory managed for you. Statically typed so bugs caught at compile time. The best of all worlds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: GO PROPERTIES -->
+<div class="slide" data-section="About Go">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Go's DNA</div>
+      <h2>Key Properties of Go</h2>
+      <p class="sub">What makes Go special — and why companies like Uber, Google, Docker, Kubernetes use it</p>
+    </div>
+    <div class="three-col fade-2">
+      <div class="card accent-go">
+        <h4>⚡ Lightning Fast</h4>
+        <p>Compiles to native machine code. No JVM, no interpreter. Programs start instantly and run at near C speed.</p>
+      </div>
+      <div class="card accent-go">
+        <h4>🧵 Concurrency First</h4>
+        <p>Goroutines and channels are built into the language. Run thousands of tasks concurrently with just the <code>go</code> keyword.</p>
+      </div>
+      <div class="card accent-go">
+        <h4>🗑️ Garbage Collected</h4>
+        <p>No manual memory management. Go cleans up after you. Fewer bugs, faster development.</p>
+      </div>
+      <div class="card accent-yellow">
+        <h4>📦 Static Typing</h4>
+        <p>Every variable has a type known at compile time. The compiler catches type errors before your code ever runs.</p>
+      </div>
+      <div class="card accent-yellow">
+        <h4>📖 Readable Syntax</h4>
+        <p>25 keywords total. That's it. Python has 35. Go's syntax can be learned in a weekend. Mastered over a career.</p>
+      </div>
+      <div class="card accent-green">
+        <h4>🔋 Batteries Included</h4>
+        <p>Standard library covers HTTP servers, JSON, cryptography, testing, and more. Build production apps with zero dependencies.</p>
+      </div>
+    </div>
+    <div class="highlight-box fade-3" style="margin-top:1rem">
+      <div class="hb-icon">🏢</div>
+      <div class="hb-text">Used in production by <strong>Google, Uber, Docker, Kubernetes, Cloudflare, Dropbox, Netflix, Twitch</strong> and thousands more. If something serves millions of requests per second, there's a good chance Go is involved.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  SECTION 1 — DATA TYPES
+══════════════════════════════════════ -->
+
+<!-- SLIDE 5: SECTION DIVIDER -->
+<div class="slide section-divider" data-section="Data Types">
+  <div class="sec-emoji fade-1">🔢</div>
+  <div class="sec-num fade-2">01</div>
+  <div class="sec-title fade-3">Data Types</div>
+  <div class="sec-sub fade-4">Because without types, you're just storing chaos in a box</div>
+</div>
+
+<!-- SLIDE 6: WHAT IS PROGRAMMING WITHOUT DATA TYPES -->
+<div class="slide" data-section="Data Types">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip yellow">The Foundation</div>
+      <h2>What Is Programming Without Data Types?</h2>
+    </div>
+    <div class="two-col fade-2">
+      <div class="col" style="justify-content:center">
+        <div class="bubble-wrap" style="margin-bottom:1.2rem">
+          <span class="speaker-emoji">👨‍🍳</span>
+          <div class="bubble">
+            Imagine trying to cook without knowing what your ingredients ARE. Is this white powder sugar? Salt? Flour? Cocaine? 
+            <strong>You can't cook without knowing what you're working with!</strong>
+          </div>
+        </div>
+        <div class="bubble-wrap reverse">
+          <span class="speaker-emoji">🏦</span>
+          <div class="bubble">
+            Or imagine a bank where your account balance is stored as... just "stuff". 
+            Is it $500? Five hundred chickens? The concept of the number 500? 
+            <strong>Types create meaning.</strong>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="justify-content:center; gap:0.9rem">
+        <div class="card accent-go">
+          <h4>💡 What is a Data Type?</h4>
+          <p>A data type tells the computer <strong>what kind of value</strong> a variable holds — a whole number, a decimal, text, true/false — and what <strong>operations</strong> you can do with it.</p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>🏷️ Why it matters in Go</h4>
+          <p>Go is <strong>statically typed</strong> — every variable's type must be known at compile time. You can't add a number to a name. The compiler will stop you.</p>
+        </div>
+        <div class="card accent-green">
+          <h4>🗺️ What we'll cover</h4>
+          <p>Primitives: <strong>int, float, string, bool, byte, rune</strong>. These are the building blocks of every Go program ever written.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: PRIMITIVES ROADMAP -->
+<div class="slide" data-section="Data Types">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Today's Focus</div>
+      <h2>Go Primitive Types</h2>
+      <p class="sub">These are the atoms — everything else is built from these</p>
+    </div>
+    <div class="three-col fade-2">
+      <div class="card accent-go" style="text-align:center; padding:1.5rem">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem">🔢</div>
+        <div style="font-family:var(--code-font); font-size:1.2rem; color:var(--go-dark); font-weight:600; margin-bottom:0.4rem">int</div>
+        <p>Whole numbers — positive, negative, or zero</p>
+      </div>
+      <div class="card accent-yellow" style="text-align:center; padding:1.5rem">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem">🔣</div>
+        <div style="font-family:var(--code-font); font-size:1.2rem; color:#a07000; font-weight:600; margin-bottom:0.4rem">float64</div>
+        <p>Decimal numbers — for prices, coordinates, science</p>
+      </div>
+      <div class="card accent-green" style="text-align:center; padding:1.5rem">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem">💬</div>
+        <div style="font-family:var(--code-font); font-size:1.2rem; color:#027a5b; font-weight:600; margin-bottom:0.4rem">string</div>
+        <p>Text — names, messages, URLs, JSON</p>
+      </div>
+      <div class="card" style="text-align:center; padding:1.5rem; border-left:4px solid var(--red)">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem">✅</div>
+        <div style="font-family:var(--code-font); font-size:1.2rem; color:var(--red); font-weight:600; margin-bottom:0.4rem">bool</div>
+        <p>True or false — the foundation of all logic</p>
+      </div>
+      <div class="card" style="text-align:center; padding:1.5rem; border-left:4px solid var(--orange)">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem">🔤</div>
+        <div style="font-family:var(--code-font); font-size:1.2rem; color:var(--orange); font-weight:600; margin-bottom:0.4rem">byte</div>
+        <p>A single character/byte — raw data, ASCII</p>
+      </div>
+      <div class="card" style="text-align:center; padding:1.5rem; border-left:4px solid var(--purple)">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem">🌍</div>
+        <div style="font-family:var(--code-font); font-size:1.2rem; color:var(--purple); font-weight:600; margin-bottom:0.4rem">rune</div>
+        <p>Unicode character — for international text, emoji 🎉</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: INT INTRO -->
+<div class="slide" data-section="Data Types · int">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Data Type #1</div>
+      <h2>int — The Integer</h2>
+      <p class="sub">Whole numbers. No decimals allowed. The most common type in most programs.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:1rem">
+          <h4>📖 Definition</h4>
+          <p>An <code>int</code> stores <strong>whole numbers</strong> — positive, negative, or zero. No fractions. No decimals. Just clean, honest numbers.</p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:1rem">
+          <h4>⚡ Three ways to declare</h4>
+          <p>
+            <code>var age int = 25</code> — explicit type<br/>
+            <code>var count int</code> — defaults to 0<br/>
+            <code>score := 9001</code> — Go infers it's an int
+          </p>
+        </div>
+        <div class="card accent-green">
+          <h4>🎯 Zero Value</h4>
+          <p>If you declare <code>var x int</code> without assigning, Go automatically sets it to <strong>0</strong>. No garbage values. No surprises.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// Three ways to declare an int</span>
+    <span class="k">var</span> age <span class="t">int</span> = <span class="n">25</span>
+    <span class="k">var</span> count <span class="t">int</span>          <span class="c">// zero value = 0</span>
+    score := <span class="n">9001</span>          <span class="c">// short declaration</span>
+
+    <span class="p">fmt</span>.<span class="fn">Println</span>(age)    <span class="c">// 25</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(count)  <span class="c">// 0</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(score)  <span class="c">// 9001</span>
+
+    <span class="c">// Math works exactly as you'd expect</span>
+    total := age + score
+    <span class="p">fmt</span>.<span class="fn">Println</span>(total)  <span class="c">// 9026</span>
+
+    <span class="c">// Division truncates (no decimals)</span>
+    result := <span class="n">7</span> / <span class="n">2</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(result)  <span class="c">// 3, not 3.5!</span>
+
+    <span class="c">// Modulo (remainder)</span>
+    remainder := <span class="n">7</span> % <span class="n">2</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(remainder) <span class="c">// 1</span>
+}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: MEME — LOT OF INTS -->
+<div class="slide meme-slide" data-section="Data Types · int">
+  <div class="slide-inner" style="align-items:center; justify-content:center; text-align:center">
+    <div class="meme-title fade-1">Wait... how many int types<br/>does Go have??</div>
+    <div class="big-emoji fade-2">😱</div>
+    <div class="funny-grid fade-3" style="max-width:700px; margin:0 auto">
+      <div class="funny-item">int</div>
+      <div class="funny-item">int8</div>
+      <div class="funny-item">int16</div>
+      <div class="funny-item">int32</div>
+      <div class="funny-item">int64</div>
+      <div class="funny-item">uint</div>
+      <div class="funny-item">uint8</div>
+      <div class="funny-item">uint16</div>
+      <div class="funny-item">uint32</div>
+      <div class="funny-item">uint64</div>
+      <div class="funny-item">uintptr</div>
+      <div class="funny-item">byte</div>
+      <div class="funny-item">rune</div>
+    </div>
+    <div class="fade-4" style="margin-top:1.2rem; color:var(--muted); font-size:0.9rem; font-style:italic">
+      Don't panic 😅 — in practice you'll use <strong style="color:var(--go-dark)">int</strong> and <strong style="color:var(--go-dark)">int64</strong> like 95% of the time
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: INT TYPES TABLE -->
+<div class="slide" data-section="Data Types · int">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Integer Family</div>
+      <h2>All the int Types</h2>
+      <p class="sub">Signed integers (can be negative). Size = how many bits used to store the value.</p>
+    </div>
+    <table class="go-table fade-2">
+      <thead><tr><th>Type</th><th>Bits</th><th>Min Value</th><th>Max Value</th><th>Use When...</th></tr></thead>
+      <tbody>
+        <tr><td><code>int</code></td><td>32 or 64 (platform)</td><td>depends on OS</td><td>depends on OS</td><td>✅ Default choice — use this unless you have a reason</td></tr>
+        <tr><td><code>int8</code></td><td>8</td><td>-128</td><td>127</td><td>Tiny numbers, sensors, very tight memory budgets</td></tr>
+        <tr><td><code>int16</code></td><td>16</td><td>-32,768</td><td>32,767</td><td>Small counts, audio samples</td></tr>
+        <tr><td><code>int32</code></td><td>32</td><td>-2.1 billion</td><td>2.1 billion</td><td>Most numbers in real apps. Also = <code>rune</code></td></tr>
+        <tr><td><code>int64</code></td><td>64</td><td>-9.2 quintillion</td><td>9.2 quintillion</td><td>Timestamps (Unix time), very large counts, file sizes</td></tr>
+      </tbody>
+    </table>
+    <table class="go-table fade-3" style="margin-top:1rem">
+      <thead><tr><th>Type</th><th>Bits</th><th>Min Value</th><th>Max Value</th><th>Use When...</th></tr></thead>
+      <tbody>
+        <tr><td><code>uint</code></td><td>32 or 64</td><td>0</td><td>huge</td><td>When value can NEVER be negative</td></tr>
+        <tr><td><code>uint8</code></td><td>8</td><td>0</td><td>255</td><td>Color channels (RGB), raw bytes. Also = <code>byte</code></td></tr>
+        <tr><td><code>uint16</code></td><td>16</td><td>0</td><td>65,535</td><td>Port numbers (e.g., :8080)</td></tr>
+        <tr><td><code>uint32</code></td><td>32</td><td>0</td><td>4.3 billion</td><td>IPv4 addresses (internally)</td></tr>
+        <tr><td><code>uint64</code></td><td>64</td><td>0</td><td>18.4 quintillion</td><td>Huge positive numbers, bit manipulation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SLIDE 11: FLOAT INTRO -->
+<div class="slide" data-section="Data Types · float">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip yellow">Data Type #2</div>
+      <h2>float — Decimal Numbers</h2>
+      <p class="sub">When integers aren't precise enough. Prices, coordinates, percentages, physics.</p>
+    </div>
+    <div class="float-compare fade-2">
+      <div class="float-box">
+        <div class="ft-name">float32</div>
+        <div class="ft-size">32-bit · 4 bytes</div>
+        <div class="ft-visual">🔬</div>
+        <div class="ft-precision">
+          <strong>~6-7 decimal digits</strong> of precision<br/><br/>
+          Example: <code style="font-family:var(--code-font); color:var(--go-dark)">3.141593</code><br/><br/>
+          Good for: graphics, game physics, situations where saving memory matters more than precision
+        </div>
+      </div>
+      <div class="float-box recommended">
+        <div class="recommended-badge">Default Choice ✅</div>
+        <div class="ft-name">float64</div>
+        <div class="ft-size">64-bit · 8 bytes</div>
+        <div class="ft-visual">🔭</div>
+        <div class="ft-precision">
+          <strong>~15-17 decimal digits</strong> of precision<br/><br/>
+          Example: <code style="font-family:var(--code-font); color:var(--go-dark)">3.14159265358979</code><br/><br/>
+          Good for: financial calculations, scientific computing, anything needing high precision
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box fade-3" style="margin-top:1rem">
+      <div class="hb-icon">⚠️</div>
+      <div class="hb-text">When you write <code>x := 3.14</code>, Go always infers <strong>float64</strong>, never float32. To get float32, you must say so explicitly: <code>var x float32 = 3.14</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: FLOAT CODE -->
+<div class="slide" data-section="Data Types · float">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip yellow">float64 in Action</div>
+      <h2>Working With Floats</h2>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">"fmt"</span>
+    <span class="s">"math"</span>
+)
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// float64 (the default)</span>
+    price   := <span class="n">19.99</span>
+    tax     := <span class="n">0.085</span>
+    total   := price * (<span class="n">1</span> + tax)
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Total: $%.2f\n"</span>, total) <span class="c">// $21.69</span>
+
+    <span class="c">// Math package for common operations</span>
+    radius := <span class="n">5.0</span>
+    area   := <span class="p">math</span>.Pi * <span class="p">math</span>.<span class="fn">Pow</span>(radius, <span class="n">2</span>)
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Area: %.2f\n"</span>, area)  <span class="c">// 78.54</span>
+
+    <span class="c">// Explicit float32</span>
+    <span class="k">var</span> score <span class="t">float32</span> = <span class="n">98.6</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(score) <span class="c">// 98.6</span>
+
+    <span class="c">// Type conversion (ALWAYS explicit in Go)</span>
+    i := <span class="n">7</span>
+    f := <span class="t">float64</span>(i) / <span class="n">2.0</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(f) <span class="c">// 3.5</span>
+}
+      </div>
+      <div class="col">
+        <div class="card accent-yellow">
+          <h4>⚠️ The Float Trap</h4>
+          <p>Computers can't represent all decimals perfectly in binary. <code>0.1 + 0.2</code> in Go equals <code>0.30000000000000004</code>, not <code>0.3</code>. This is not a Go bug — it's how floating point math works in ALL languages.</p>
+        </div>
+        <div class="card accent-red" style="margin-top:0.9rem">
+          <h4>🏦 For Money? Never use float!</h4>
+          <p>Never store money as a float. Use integers (store as cents: $19.99 = 1999) or a dedicated decimal library. Banks care about exact arithmetic.</p>
+        </div>
+        <div class="code-block" style="margin-top:0.9rem; flex:none">
+          <span class="lang">go</span>
+<span class="c">// The infamous float64 surprise</span>
+x := <span class="n">0.1</span> + <span class="n">0.2</span>
+<span class="p">fmt</span>.<span class="fn">Println</span>(x)
+<span class="c">// 0.30000000000000004 😅</span>
+
+<span class="c">// Format to avoid this</span>
+<span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%.1f\n"</span>, x) <span class="c">// 0.3 ✅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: STRING FUNNY -->
+<div class="slide" data-section="Data Types · string">
+  <div class="slide-inner" style="align-items:center; justify-content:center; text-align:center">
+    <div class="slide-header fade-1" style="text-align:center">
+      <div class="chip green" style="margin:0 auto 0.6rem">Data Type #3</div>
+      <h2>Let's Talk About Strings</h2>
+      <p class="sub">But first... let me show you what a string literal looks like</p>
+    </div>
+    <div class="fade-2" style="background:var(--code-bg); border-radius:16px; padding:2.5rem 3rem; display:inline-block; margin:1.5rem 0">
+      <div style="font-family:var(--code-font); font-size:clamp(1rem,2.5vw,1.4rem); color:#f1fa8c; text-align:left; line-height:2.2">
+        myPassword := <span style="color:#f1fa8c">"password123"</span>  <span style="color:#6272a4; font-size:0.85em">// 🤦 Please never do this</span><br/>
+        myDiet     := <span style="color:#f1fa8c">"starting Monday 🥗"</span>  <span style="color:#6272a4; font-size:0.85em">// Still waiting...</span><br/>
+        hobbies    := <span style="color:#f1fa8c">"definitely not watching Netflix"</span>  <span style="color:#6272a4; font-size:0.85em">// sure.</span><br/>
+        commitment := <span style="color:#f1fa8c">"I'll refactor this later"</span>  <span style="color:#6272a4; font-size:0.85em">// famous last words 💀</span>
+      </div>
+    </div>
+    <div class="fade-3" style="color:var(--muted); font-size:0.9rem">A <strong>string</strong> is how you store text in Go. Anything between double quotes is a string.</div>
+  </div>
+</div>
+
+<!-- SLIDE 14: STRING DEFINITION -->
+<div class="slide" data-section="Data Types · string">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">string</div>
+      <h2>What Is a String?</h2>
+      <p class="sub">Under the hood, a string is an immutable sequence of bytes. UTF-8 encoded by default.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="col">
+        <div class="card accent-green" style="margin-bottom:0.9rem">
+          <h4>📖 Definition</h4>
+          <p>A string stores a sequence of characters (text). Once created, it <strong>cannot be modified</strong> (immutable). To change a string, you create a new one.</p>
+        </div>
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>🔤 Three ways to create</h4>
+          <p>
+            <code>name := "Gopher"</code> — double quotes (most common)<br/>
+            <code>raw := `line1\nline2`</code> — backtick: no escape processing<br/>
+            <code>var s string</code> — zero value is <code>""</code> (empty string)
+          </p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>🌍 UTF-8 by Default</h4>
+          <p>Go strings store UTF-8 bytes. This means they naturally support ANY language, including emoji. <code>"Hello 世界 🐹"</code> is a valid Go string.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="c">// Regular string (double quotes)</span>
+name := <span class="s">"Hello, World!"</span>
+
+<span class="c">// Raw string (backtick) — no escapes processed</span>
+path := <span class="s">`C:\Users\Abebe\Documents`</span>
+json := <span class="s">`{"name": "Gopher", "age": 5}`</span>
+html := <span class="s">`&lt;h1&gt;Go is awesome!&lt;/h1&gt;`</span>
+
+<span class="c">// String concatenation</span>
+first := <span class="s">"Abebe"</span>
+last  := <span class="s">"Bekele"</span>
+full  := first + <span class="s">" "</span> + last
+<span class="p">fmt</span>.<span class="fn">Println</span>(full) <span class="c">// Abebe Bekele</span>
+
+<span class="c">// Zero value = empty string</span>
+<span class="k">var</span> empty <span class="t">string</span>
+<span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%q\n"</span>, empty) <span class="c">// ""</span>
+
+<span class="c">// Multi-line raw string</span>
+poem := <span class="s">`Roses are red,
+Violets are blue,
+Go compiles fast,
+Unlike C++, it's true.`</span>
+<span class="p">fmt</span>.<span class="fn">Println</span>(poem)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: STRING LENGTH & INDEX -->
+<div class="slide" data-section="Data Types · string">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">string operations</div>
+      <h2>Length, First & Last Character</h2>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    name := <span class="s">"Gopher"</span>
+
+    <span class="c">// ── LENGTH ──────────────────────────</span>
+    length := <span class="fn">len</span>(name)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(length) <span class="c">// 6 (bytes, not always chars!)</span>
+
+    <span class="c">// ── FIRST CHARACTER ─────────────────</span>
+    first := name[<span class="n">0</span>]               <span class="c">// byte value: 71</span>
+    firstChar := <span class="t">string</span>(name[<span class="n">0</span>])  <span class="c">// "G"</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(firstChar) <span class="c">// G</span>
+
+    <span class="c">// ── LAST CHARACTER ──────────────────</span>
+    last := <span class="t">string</span>(name[<span class="fn">len</span>(name)-<span class="n">1</span>])
+    <span class="p">fmt</span>.<span class="fn">Println</span>(last) <span class="c">// r</span>
+
+    <span class="c">// ── SLICING ─────────────────────────</span>
+    first3 := name[<span class="n">0</span>:<span class="n">3</span>]   <span class="c">// "Gop"</span>
+    last3  := name[<span class="n">3</span>:]    <span class="c">// "her"</span>
+    mid    := name[<span class="n">1</span>:<span class="n">4</span>]   <span class="c">// "oph"</span>
+
+    <span class="p">fmt</span>.<span class="fn">Println</span>(first3, last3, mid)
+
+    <span class="c">// ── PROPER UNICODE ITERATION ─────────</span>
+    emoji := <span class="s">"Go 🐹"</span>
+    <span class="k">for</span> i, r := <span class="k">range</span> emoji {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"index %d: %c\n"</span>, i, r)
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>📏 len() returns BYTES not characters</h4>
+          <p><code>len("Go 🐹")</code> returns <strong>7</strong>, not 4! The emoji takes 4 bytes in UTF-8. Use <code>range</code> or the <code>unicode/utf8</code> package to count actual characters.</p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>🗂️ Indexing with [n]</h4>
+          <p>String indexing returns a <strong>byte</strong> (uint8), not a character! To get the character, convert: <code>string(name[0])</code></p>
+        </div>
+        <div class="card accent-green">
+          <h4>✂️ Slicing [start:end]</h4>
+          <p><code>name[0:3]</code> = bytes 0,1,2 (not 3). Think: "from 0 up to (not including) 3". <code>name[:3]</code> = same thing. <code>name[3:]</code> = from 3 to end.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: STRING UPPER/LOWER -->
+<div class="slide" data-section="Data Types · string">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">string operations</div>
+      <h2>ToUpper, ToLower & More</h2>
+      <p class="sub">The strings package — your Swiss Army knife for text</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">import</span> (
+    <span class="s">"fmt"</span>
+    <span class="s">"strings"</span>
+)
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    s := <span class="s">"  hello, gopher world!  "</span>
+
+    <span class="c">// Case operations</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">strings</span>.<span class="fn">ToUpper</span>(s))
+    <span class="c">// "  HELLO, GOPHER WORLD!  "</span>
+
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">strings</span>.<span class="fn">ToLower</span>(s))
+    <span class="c">// "  hello, gopher world!  "</span>
+
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">strings</span>.<span class="fn">Title</span>(s))
+    <span class="c">// "  Hello, Gopher World!  " (capitalize first)</span>
+
+    <span class="c">// Trimming whitespace</span>
+    clean := <span class="p">strings</span>.<span class="fn">TrimSpace</span>(s)
+    <span class="c">// "hello, gopher world!"</span>
+
+    <span class="c">// Searching</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">strings</span>.<span class="fn">Contains</span>(s, <span class="s">"gopher"</span>)) <span class="c">// true</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">strings</span>.<span class="fn">HasPrefix</span>(clean, <span class="s">"hello"</span>)) <span class="c">// true</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">strings</span>.<span class="fn">HasSuffix</span>(clean, <span class="s">"!"</span>))     <span class="c">// true</span>
+
+    <span class="c">// Splitting and joining</span>
+    parts := <span class="p">strings</span>.<span class="fn">Split</span>(<span class="s">"a,b,c"</span>, <span class="s">","</span>)
+    <span class="c">// ["a", "b", "c"]</span>
+    joined := <span class="p">strings</span>.<span class="fn">Join</span>(parts, <span class="s">" - "</span>)
+    <span class="c">// "a - b - c"</span>
+
+    <span class="c">// Replace</span>
+    newS := <span class="p">strings</span>.<span class="fn">Replace</span>(s, <span class="s">"gopher"</span>, <span class="s">"Go dev"</span>, <span class="n">1</span>)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(newS)
+}
+      </div>
+      <div class="col">
+        <div class="card accent-green" style="margin-bottom:0.9rem">
+          <h4>📦 Import strings</h4>
+          <p>All these functions live in the <code>strings</code> package. Add <code>import "strings"</code> at the top of your file.</p>
+        </div>
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>🔄 Strings are immutable!</h4>
+          <p><code>strings.ToUpper(s)</code> does NOT modify <code>s</code>. It returns a NEW string. Always capture the return: <code>upper := strings.ToUpper(s)</code></p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>🧱 Building strings efficiently</h4>
+          <p>Don't use <code>+</code> in a loop — it creates a new string every time! Use <code>strings.Builder</code> for efficient concatenation of many strings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: BOOL - FALSE SPEECH -->
+<div class="slide" data-section="Data Types · bool">
+  <div class="slide-inner" style="justify-content:center">
+    <div class="slide-header fade-1" style="text-align:center; margin-bottom:0.8rem">
+      <div class="chip red" style="margin:0 auto 0.6rem">Data Type #4</div>
+      <h2>bool — True or False</h2>
+      <p class="sub">Before we define it... let's understand what "false" looks like</p>
+    </div>
+    <div class="fade-2" style="display:flex; flex-direction:column; gap:0.9rem; max-width:700px; margin:0 auto">
+      <div class="bubble-wrap">
+        <span class="speaker-emoji">🧑‍💼</span>
+        <div class="bubble false-bubble">
+          <div class="false-stamp">❌ FALSE</div>
+          "I always read the terms and conditions before clicking Accept."
+        </div>
+      </div>
+      <div class="bubble-wrap reverse">
+        <span class="speaker-emoji">👨‍💻</span>
+        <div class="bubble false-bubble">
+          <div class="false-stamp">❌ FALSE</div>
+          "This is just a quick fix, it won't affect anything else."
+        </div>
+      </div>
+      <div class="bubble-wrap">
+        <span class="speaker-emoji">🧑‍🎓</span>
+        <div class="bubble false-bubble">
+          <div class="false-stamp">❌ FALSE</div>
+          "I'll start the assignment early this time."
+        </div>
+      </div>
+    </div>
+    <div class="fade-3" style="text-align:center; margin-top:1rem; color:var(--muted); font-size:0.9rem">
+      All of these evaluate to <strong style="color:var(--red)">false</strong>. But how does a computer represent that?
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 18: BOOL - TRUE SPEECH -->
+<div class="slide" data-section="Data Types · bool">
+  <div class="slide-inner" style="justify-content:center">
+    <div class="slide-header fade-1" style="text-align:center; margin-bottom:0.8rem">
+      <div class="chip green" style="margin:0 auto 0.6rem">Now the TRUE ones...</div>
+      <h2>Things That Are Definitely True</h2>
+    </div>
+    <div class="fade-2" style="display:flex; flex-direction:column; gap:0.9rem; max-width:700px; margin:0 auto">
+      <div class="bubble-wrap">
+        <span class="speaker-emoji">🌊</span>
+        <div class="bubble true-bubble">
+          <div class="true-stamp">✅ TRUE</div>
+          "Water is wet."
+        </div>
+      </div>
+      <div class="bubble-wrap reverse">
+        <span class="speaker-emoji">🐹</span>
+        <div class="bubble true-bubble">
+          <div class="true-stamp">✅ TRUE</div>
+          "Go compiles faster than C++."
+        </div>
+      </div>
+      <div class="bubble-wrap">
+        <span class="speaker-emoji">☕</span>
+        <div class="bubble true-bubble">
+          <div class="true-stamp">✅ TRUE</div>
+          "Every developer needs coffee before writing code."
+        </div>
+      </div>
+    </div>
+    <div class="fade-3" style="text-align:center; margin-top:1rem; color:var(--muted); font-size:0.9rem">
+      These evaluate to <strong style="color:var(--green)">true</strong>. In Go, these two values — <strong>true</strong> and <strong>false</strong> — are the entire bool type.
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 19: BOOL DEFINITION -->
+<div class="slide" data-section="Data Types · bool">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip red">bool</div>
+      <h2>The bool Type</h2>
+      <p class="sub">Two values. Infinite power. The foundation of every decision in your program.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// Declaring booleans</span>
+    isLoggedIn  := <span class="k">true</span>
+    isPremium   := <span class="k">false</span>
+    <span class="k">var</span> hasError <span class="t">bool</span>  <span class="c">// zero value = false</span>
+
+    <span class="p">fmt</span>.<span class="fn">Println</span>(isLoggedIn)  <span class="c">// true</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(isPremium)   <span class="c">// false</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(hasError)    <span class="c">// false</span>
+
+    <span class="c">// Comparison operators return bool</span>
+    x := <span class="n">10</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(x > <span class="n">5</span>)    <span class="c">// true</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(x == <span class="n">10</span>)  <span class="c">// true</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(x != <span class="n">10</span>)  <span class="c">// false</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(x >= <span class="n">10</span>)  <span class="c">// true</span>
+
+    <span class="c">// Logical operators</span>
+    a, b := <span class="k">true</span>, <span class="k">false</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(a && b)  <span class="c">// AND → false</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(a || b)  <span class="c">// OR  → true</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(!a)      <span class="c">// NOT → false</span>
+
+    <span class="c">// Used in conditions</span>
+    <span class="k">if</span> isLoggedIn && !isPremium {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Please upgrade! 💰"</span>)
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-red" style="margin-bottom:0.9rem">
+          <h4>📖 Definition</h4>
+          <p>A <code>bool</code> can only hold <strong>true</strong> or <strong>false</strong>. Zero value is <strong>false</strong>. Used everywhere decisions need to be made.</p>
+        </div>
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>🔧 Comparison Operators</h4>
+          <p>
+            <code>==</code> equals &nbsp;&nbsp; <code>!=</code> not equals<br/>
+            <code>&lt;</code> less than &nbsp;&nbsp; <code>&gt;</code> greater than<br/>
+            <code>&lt;=</code> less or equal &nbsp; <code>&gt;=</code> greater or equal
+          </p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>🧠 Logical Operators</h4>
+          <p>
+            <code>&amp;&amp;</code> AND — both must be true<br/>
+            <code>||</code> OR — at least one must be true<br/>
+            <code>!</code> NOT — flips the value
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 20: BYTE -->
+<div class="slide" data-section="Data Types · byte">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip" style="background:#fff3e0; color:#e65100">Data Type #5</div>
+      <h2>byte — The Raw Building Block</h2>
+      <p class="sub">byte is just an alias for uint8 — a number from 0 to 255. Everything in computers is ultimately bytes.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="col">
+        <div class="card" style="border-left:4px solid var(--orange); margin-bottom:0.9rem">
+          <h4>📖 Definition</h4>
+          <p><code>byte</code> = <code>uint8</code>. Stores a single byte: any integer from <strong>0 to 255</strong>. Represents a single ASCII character or raw binary data.</p>
+        </div>
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>🔤 ASCII Connection</h4>
+          <p>ASCII maps characters to numbers: <code>'A'</code> = 65, <code>'a'</code> = 97, <code>'0'</code> = 48. When you index a string, you get a byte (the ASCII/UTF-8 value).</p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>🎯 When to use byte</h4>
+          <p>
+            • Reading files (file.Read returns <code>[]byte</code>)<br/>
+            • Network programming (send/receive raw data)<br/>
+            • Image processing (pixel values 0–255)<br/>
+            • Cryptography (hash functions)
+          </p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// byte = uint8 (they are identical)</span>
+    <span class="k">var</span> b1 <span class="t">byte</span>    = <span class="n">65</span>   <span class="c">// the number 65</span>
+    <span class="k">var</span> b2 <span class="t">byte</span>    = <span class="s">'A'</span>  <span class="c">// character 'A' (also 65)</span>
+    <span class="k">var</span> b3 <span class="t">uint8</span>   = <span class="n">65</span>   <span class="c">// exact same thing</span>
+
+    <span class="p">fmt</span>.<span class="fn">Println</span>(b1, b2, b3)    <span class="c">// 65 65 65</span>
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%c %c %c\n"</span>, b1, b2, b3) <span class="c">// A A A</span>
+
+    <span class="c">// String indexing returns byte</span>
+    name := <span class="s">"Gopher"</span>
+    firstByte := name[<span class="n">0</span>]     <span class="c">// type: byte = 71</span>
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%c = %d\n"</span>, firstByte, firstByte)
+    <span class="c">// G = 71</span>
+
+    <span class="c">// Slice of bytes — the raw form of a string</span>
+    bs := []<span class="t">byte</span>(name)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(bs) <span class="c">// [71 111 112 104 101 114]</span>
+
+    <span class="c">// Convert back to string</span>
+    backToStr := <span class="t">string</span>(bs)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(backToStr) <span class="c">// Gopher</span>
+
+    <span class="c">// Reading a file gives []byte</span>
+    <span class="c">// data, _ := os.ReadFile("hello.txt")</span>
+    <span class="c">// fmt.Println(string(data))</span>
+}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 21: RUNE -->
+<div class="slide" data-section="Data Types · rune">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip purple">Data Type #6</div>
+      <h2>rune — Unicode Character</h2>
+      <p class="sub">rune = int32 (alias). Represents a Unicode code point. Your global character friend. 🌍</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="col">
+        <div class="card" style="border-left:4px solid var(--purple); margin-bottom:0.9rem">
+          <h4>📖 byte vs rune</h4>
+          <p>
+            <code>byte</code> = 1 byte = handles ASCII (English only)<br/>
+            <code>rune</code> = 4 bytes = handles all Unicode (every language, emoji)
+          </p>
+        </div>
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>🌏 Why it matters</h4>
+          <p>The character <code>'A'</code> is 1 byte. The character <code>'世'</code> is 3 bytes in UTF-8. A rune represents <strong>the character itself</strong>, regardless of how many bytes it takes.</p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>🎯 Rule of thumb</h4>
+          <p>If your strings contain only English characters, <code>byte</code> indexing works fine. If you're dealing with <strong>international text or emoji</strong>, always iterate with <code>range</code> to get runes.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+<span class="k">import</span> (
+    <span class="s">"fmt"</span>
+    <span class="s">"unicode/utf8"</span>
+)
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// rune = int32 (Unicode code point)</span>
+    <span class="k">var</span> r1 <span class="t">rune</span> = <span class="s">'A'</span>   <span class="c">// 65</span>
+    <span class="k">var</span> r2 <span class="t">rune</span> = <span class="s">'世'</span>  <span class="c">// 19990</span>
+    <span class="k">var</span> r3 <span class="t">rune</span> = <span class="s">'🐹'</span>  <span class="c">// 128057</span>
+
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%c = %d\n"</span>, r1, r1) <span class="c">// A = 65</span>
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%c = %d\n"</span>, r2, r2) <span class="c">// 世 = 19990</span>
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%c = %d\n"</span>, r3, r3) <span class="c">// 🐹 = 128057</span>
+
+    <span class="c">// Byte count vs rune count</span>
+    s := <span class="s">"Hello 世界 🐹"</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="fn">len</span>(s))                           <span class="c">// 18 (bytes)</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="p">utf8</span>.<span class="fn">RuneCountInString</span>(s))  <span class="c">// 10 (chars)</span>
+
+    <span class="c">// range iterates over RUNES</span>
+    <span class="k">for</span> i, r := <span class="k">range</span> s {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"[%d] %c\n"</span>, i, r)
+    }
+
+    <span class="c">// Convert string ↔ rune slice</span>
+    runes := []<span class="t">rune</span>(s)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="t">string</span>(runes[<span class="n">6</span>])) <span class="c">// 世</span>
+}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  SECTION 2 — CONDITIONALS
+══════════════════════════════════════ -->
+
+<!-- SLIDE 22: SECTION DIVIDER -->
+<div class="slide section-divider" data-section="Conditionals">
+  <div class="sec-emoji fade-1">🤔</div>
+  <div class="sec-num fade-2">02</div>
+  <div class="sec-title fade-3">Conditionals</div>
+  <div class="sec-sub fade-4">Making decisions in code — if, else, switch</div>
+</div>
+
+<!-- SLIDE 23: BANK LOAN SCENE -->
+<div class="slide scene-slide" data-section="Conditionals">
+  <div class="slide-header fade-1" style="padding:1.5rem 3rem 0">
+    <div class="chip">Real World Example</div>
+    <h2>You Walk Into a Bank...</h2>
+  </div>
+  <div class="scene-inner fade-2">
+    <div class="scene-img-wrap">
+      <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=80&auto=format" alt="Business meeting - loan application"/>
+      <div class="img-overlay"></div>
+    </div>
+    <div class="scene-dialog">
+      <div class="bubble-wrap" style="margin-bottom:0.8rem">
+        <span class="speaker-emoji">🧑‍💼</span>
+        <div class="bubble">
+          "Hi, I'd like a loan please. 🙏"
+        </div>
+      </div>
+      <div class="bubble-wrap reverse">
+        <span class="speaker-emoji">🏦</span>
+        <div class="bubble" style="background:#e8f5e9; border-color:#a5d6a7">
+          <strong>The banker says:</strong><br/><br/>
+          <em>"Sure! But here's the deal..."</em><br/><br/>
+          <strong>IF</strong> you are employed<br/>
+          <strong>AND</strong> your credit score is above 750<br/>
+          → <span style="color:#16a34a; font-weight:700">✅ APPROVED. Here's your loan!</span><br/><br/>
+          <strong>OTHERWISE</strong><br/>
+          → <span style="color:#dc2626; font-weight:700">❌ DENIED. Come back when you have a job.</span>
+        </div>
+      </div>
+      <div style="color:var(--muted); font-size:0.88rem; margin-top:0.5rem; padding-left:0.5rem">
+        This is <strong>exactly</strong> how <code style="font-family:var(--code-font)">if/else</code> works in programming.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 24: IF STATEMENT -->
+<div class="slide" data-section="Conditionals">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">if statement</div>
+      <h2>The if Statement</h2>
+      <p class="sub">The most fundamental decision-making tool. No parentheses around the condition — Go keeps it clean.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">package</span> main
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    isEmployed := <span class="k">true</span>
+    creditScore := <span class="n">780</span>
+
+    <span class="c">// Basic if</span>
+    <span class="k">if</span> isEmployed {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"You have a job ✅"</span>)
+    }
+
+    <span class="c">// if with comparison</span>
+    <span class="k">if</span> creditScore > <span class="n">750</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Good credit score ✅"</span>)
+    }
+
+    <span class="c">// if with AND (&&)</span>
+    <span class="k">if</span> isEmployed && creditScore > <span class="n">750</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"LOAN APPROVED! 🎉"</span>)
+    }
+
+    <span class="c">// if with OR (||)</span>
+    hasCollateral := <span class="k">false</span>
+    <span class="k">if</span> creditScore > <span class="n">750</span> || hasCollateral {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"We can work with you 🤝"</span>)
+    }
+
+    <span class="c">// if with NOT (!)</span>
+    <span class="k">if</span> !isEmployed {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Get a job first! 💼"</span>)
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>📐 Syntax</h4>
+          <p>
+            <code>if condition { }</code><br/><br/>
+            ✅ No parentheses around condition<br/>
+            ✅ Curly braces REQUIRED (even for 1 line)<br/>
+            ✅ Opening brace on same line (Go enforced)
+          </p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>🔧 Logical Operators</h4>
+          <p>
+            <code>&amp;&amp;</code> <strong>AND</strong> — BOTH conditions must be true<br/>
+            <code>||</code> <strong>OR</strong> — AT LEAST ONE must be true<br/>
+            <code>!</code> <strong>NOT</strong> — flips true→false, false→true
+          </p>
+        </div>
+        <div class="card accent-red">
+          <h4>⚠️ Common Mistakes</h4>
+          <p>
+            ❌ <code>if (x > 0)</code> — no parens needed<br/>
+            ❌ <code>if x > 0 { } </code><br/>
+            &nbsp;&nbsp;&nbsp;on two lines — brace must be on same line!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 25: IF/ELSE -->
+<div class="slide" data-section="Conditionals">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">if / else</div>
+      <h2>if...else — Two Paths</h2>
+      <p class="sub">When you need to handle BOTH cases — what happens when the condition is true AND when it's false</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">loanDecision</span>(employed <span class="t">bool</span>, score <span class="t">int</span>) {
+    <span class="k">if</span> employed && score > <span class="n">750</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"✅ LOAN APPROVED!"</span>)
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Here's $50,000. Congrats! 🎉"</span>)
+    } <span class="k">else</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"❌ LOAN DENIED"</span>)
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Come back when you qualify 🚪"</span>)
+    }
+}
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="fn">loanDecision</span>(<span class="k">true</span>,  <span class="n">800</span>) <span class="c">// APPROVED</span>
+    <span class="fn">loanDecision</span>(<span class="k">false</span>, <span class="n">800</span>) <span class="c">// DENIED</span>
+    <span class="fn">loanDecision</span>(<span class="k">true</span>,  <span class="n">600</span>) <span class="c">// DENIED</span>
+
+    <span class="c">// if with init statement (Go special feature!)</span>
+    <span class="k">if</span> score := <span class="fn">getScore</span>(); score > <span class="n">750</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Approved! Score:"</span>, score)
+    } <span class="k">else</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Denied. Score:"</span>, score)
+    }
+    <span class="c">// Note: 'score' only exists inside the if/else block!</span>
+}
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>📐 if/else Structure</h4>
+          <p>
+            <code>if condition {<br/>
+            &nbsp;&nbsp;// runs when TRUE<br/>
+            } else {<br/>
+            &nbsp;&nbsp;// runs when FALSE<br/>
+            }</code>
+          </p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>✨ Go Special: if with init</h4>
+          <p><code>if x := getValue(); x > 0 {}</code> — you can initialize a variable right in the if statement. It only exists within that if/else block. Keeps scope tight!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 26: ELSE IF -->
+<div class="slide" data-section="Conditionals">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">else if</div>
+      <h2>else if — Multiple Conditions</h2>
+      <p class="sub">The bank has tiers! Not just approved or denied — there are different loan packages.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">loanTier</span>(score <span class="t">int</span>) <span class="t">string</span> {
+    <span class="k">if</span> score >= <span class="n">800</span> {
+        <span class="k">return</span> <span class="s">"🌟 PLATINUM — $100K at 3% interest"</span>
+    } <span class="k">else if</span> score >= <span class="n">750</span> {
+        <span class="k">return</span> <span class="s">"✅ GOLD — $50K at 5% interest"</span>
+    } <span class="k">else if</span> score >= <span class="n">700</span> {
+        <span class="k">return</span> <span class="s">"🔵 SILVER — $20K at 8% interest"</span>
+    } <span class="k">else if</span> score >= <span class="n">650</span> {
+        <span class="k">return</span> <span class="s">"⚠️ BASIC — $5K at 15% interest"</span>
+    } <span class="k">else</span> {
+        <span class="k">return</span> <span class="s">"❌ DENIED — Improve your credit first!"</span>
+    }
+}
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    scores := []<span class="t">int</span>{<span class="n">850</span>, <span class="n">760</span>, <span class="n">715</span>, <span class="n">660</span>, <span class="n">580</span>}
+    <span class="k">for</span> _, s := <span class="k">range</span> scores {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Score %d: %s\n"</span>, s, <span class="fn">loanTier</span>(s))
+    }
+}
+<span class="c">/*
+Score 850: 🌟 PLATINUM — $100K at 3% interest
+Score 760: ✅ GOLD — $50K at 5% interest
+Score 715: 🔵 SILVER — $20K at 8% interest
+Score 660: ⚠️ BASIC — $5K at 15% interest
+Score 580: ❌ DENIED
+*/</span>
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>📐 else if Chain</h4>
+          <p>Conditions are checked <strong>top to bottom</strong>. The first one that's true executes, then the rest are skipped. Always put the most specific conditions FIRST.</p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>💡 The else is optional</h4>
+          <p>You don't need an <code>else</code> at the end. But without it, if none of the conditions match, nothing happens. A "fallback" else is usually good practice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 27: SWITCH -->
+<div class="slide" data-section="Conditionals">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip purple">switch</div>
+      <h2>switch — Cleaner Multiple Cases</h2>
+      <p class="sub">When you have many specific values to check, switch is cleaner than a chain of else-ifs. No break needed — Go doesn't fall through by default.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">loanStatus</span>(status <span class="t">string</span>) {
+    <span class="k">switch</span> status {
+    <span class="k">case</span> <span class="s">"approved"</span>:
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"✅ Congratulations! Funds in 3 days."</span>)
+    <span class="k">case</span> <span class="s">"pending"</span>:
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"⏳ Under review. Check back in 2 days."</span>)
+    <span class="k">case</span> <span class="s">"denied"</span>:
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"❌ Sorry. Improve your credit score."</span>)
+    <span class="k">case</span> <span class="s">"cancelled"</span>, <span class="s">"withdrawn"</span>:  <span class="c">// multiple values!</span>
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"📋 Application is no longer active."</span>)
+    <span class="k">default</span>:
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"❓ Unknown status:", status</span>)
+    }
+}
+
+<span class="c">// Switch without a variable (like else-if)</span>
+<span class="k">func</span> <span class="fn">scoreRating</span>(score <span class="t">int</span>) <span class="t">string</span> {
+    <span class="k">switch</span> {
+    <span class="k">case</span> score >= <span class="n">800</span>:
+        <span class="k">return</span> <span class="s">"Exceptional 🌟"</span>
+    <span class="k">case</span> score >= <span class="n">740</span>:
+        <span class="k">return</span> <span class="s">"Very Good ✅"</span>
+    <span class="k">case</span> score >= <span class="n">670</span>:
+        <span class="k">return</span> <span class="s">"Good 🔵"</span>
+    <span class="k">default</span>:
+        <span class="k">return</span> <span class="s">"Needs Work 📈"</span>
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>🎯 switch vs if-else</h4>
+          <p>Use <code>switch</code> when you're checking a single variable against specific values. Use <code>if-else</code> for complex conditions with ranges or multiple variables.</p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>✨ No break needed!</h4>
+          <p>Unlike C, Java, and JavaScript, Go's switch does NOT fall through by default. Each case is independent. Use <code>fallthrough</code> if you explicitly want the next case to execute.</p>
+        </div>
+        <div class="card accent-green">
+          <h4>📦 Multiple values per case</h4>
+          <p><code>case "a", "b", "c":</code> — one case can match multiple values with a comma-separated list!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  SECTION 3 — LOOPS
+══════════════════════════════════════ -->
+
+<!-- SLIDE 28: SECTION DIVIDER -->
+<div class="slide section-divider" data-section="Loops">
+  <div class="sec-emoji fade-1">🔁</div>
+  <div class="sec-num fade-2">03</div>
+  <div class="sec-title fade-3">Loops</div>
+  <div class="sec-sub fade-4">Go has ONE loop keyword. No while. No do-while. Just for. Always.</div>
+</div>
+
+<!-- SLIDE 29: LOOP INTRO IMAGE -->
+<div class="slide scene-slide" data-section="Loops">
+  <div class="slide-header fade-1" style="padding:1.5rem 3rem 0">
+    <div class="chip green">The Loop Concept</div>
+    <h2>What Is a Loop?</h2>
+  </div>
+  <div class="scene-inner fade-2">
+    <div class="scene-img-wrap">
+      <img src="https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=700&q=80&auto=format" alt="Circular cycle representing loops"/>
+      <div class="img-overlay"></div>
+    </div>
+    <div class="scene-dialog">
+      <div class="card accent-green" style="margin-bottom:0.9rem">
+        <h4>🔁 Definition</h4>
+        <p>A loop runs a block of code <strong>repeatedly</strong> until a condition is no longer true — or forever. Without loops, you'd have to write the same code 1000 times.</p>
+      </div>
+      <div class="bubble-wrap" style="margin-bottom:0.8rem">
+        <span class="speaker-emoji">😩</span>
+        <div class="bubble false-bubble">
+          Without loops:<br/>
+          <code style="font-family:var(--code-font); font-size:0.8em">fmt.Println(1)<br/>fmt.Println(2)<br/>fmt.Println(3)<br/>... 997 more lines</code>
+        </div>
+      </div>
+      <div class="bubble-wrap reverse">
+        <span class="speaker-emoji">😎</span>
+        <div class="bubble true-bubble">
+          With a loop:<br/>
+          <code style="font-family:var(--code-font); font-size:0.8em">for i := 1; i &lt;= 1000; i++ {<br/>&nbsp;&nbsp;fmt.Println(i)<br/>}</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 30: FOR — C STYLE -->
+<div class="slide" data-section="Loops">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">for — Form 1</div>
+      <h2>The Classic for Loop</h2>
+      <p class="sub">Three parts: initialize, condition, post. The most familiar loop for developers from any background.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// Classic for loop</span>
+    <span class="c">// init      condition  post</span>
+    <span class="k">for</span> i := <span class="n">0</span>; i < <span class="n">5</span>; i++ {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Loan review #"</span>, i+<span class="n">1</span>)
+    }
+    <span class="c">// Output:</span>
+    <span class="c">// Loan review # 1</span>
+    <span class="c">// Loan review # 2  ...</span>
+
+    <span class="c">// Count DOWN</span>
+    <span class="k">for</span> i := <span class="n">5</span>; i > <span class="n">0</span>; i-- {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Countdown: %d\n"</span>, i)
+    }
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"🚀 Launch!"</span>)
+
+    <span class="c">// Skip values (step by 2)</span>
+    <span class="k">for</span> i := <span class="n">0</span>; i <= <span class="n">10</span>; i += <span class="n">2</span> {
+        <span class="p">fmt</span>.<span class="fn">Print</span>(i, <span class="s">" "</span>) <span class="c">// 0 2 4 6 8 10</span>
+    }
+
+    <span class="c">// Nested loops (multiplication table)</span>
+    <span class="k">for</span> i := <span class="n">1</span>; i <= <span class="n">3</span>; i++ {
+        <span class="k">for</span> j := <span class="n">1</span>; j <= <span class="n">3</span>; j++ {
+            <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%d×%d=%d  "</span>, i, j, i*j)
+        }
+        <span class="p">fmt</span>.<span class="fn">Println</span>()
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-green" style="margin-bottom:0.9rem">
+          <h4>📐 Anatomy</h4>
+          <p>
+            <code>for init; condition; post {}</code><br/><br/>
+            • <strong>init</strong>: runs once before loop starts<br/>
+            • <strong>condition</strong>: checked before each iteration<br/>
+            • <strong>post</strong>: runs after each iteration
+          </p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>🔧 Common post operations</h4>
+          <p>
+            <code>i++</code> — add 1<br/>
+            <code>i--</code> — subtract 1<br/>
+            <code>i += 2</code> — add 2<br/>
+            <code>i *= 2</code> — multiply by 2
+          </p>
+        </div>
+        <div class="card accent-go">
+          <h4>⚠️ No (parentheses)</h4>
+          <p>Unlike C, Java, JavaScript — Go does NOT use parentheses around the for condition. Just: <code>for i := 0; i &lt; 5; i++</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 31: FOR AS WHILE -->
+<div class="slide" data-section="Loops">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">for — Form 2 (while)</div>
+      <h2>for as a While Loop</h2>
+      <p class="sub">Go has no while keyword. Just drop the init and post from for. Same thing.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// Go's "while" loop</span>
+    attempts := <span class="n">0</span>
+    <span class="k">for</span> attempts < <span class="n">3</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Submitting loan application..."</span>)
+        attempts++
+    }
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"3 attempts used. Done."</span>)
+
+    <span class="c">// Waiting for something to become true</span>
+    creditScore := <span class="n">600</span>
+    <span class="k">for</span> creditScore < <span class="n">750</span> {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Score %d: Too low. Improving...\n"</span>,
+                    creditScore)
+        creditScore += <span class="n">50</span>
+    }
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Score %d: Loan approved! 🎉\n"</span>, creditScore)
+
+    <span class="c">// Reading user input until valid</span>
+    input := <span class="s">""</span>
+    <span class="k">for</span> input == <span class="s">""</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Please enter your name:"</span>)
+        <span class="p">fmt</span>.<span class="fn">Scan</span>(&input)
+    }
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Hello,"</span>, input)
+}
+      </div>
+      <div class="col">
+        <div class="card accent-green" style="margin-bottom:0.9rem">
+          <h4>🔄 Equivalent to while</h4>
+          <p>In Python/Java/JS: <code>while (condition) {}</code><br/><br/>In Go: <code>for condition {}</code><br/><br/>Same behavior. Go just uses <code>for</code> for everything.</p>
+        </div>
+        <div class="card accent-yellow">
+          <h4>⚠️ Watch out: Infinite loops</h4>
+          <p>If the condition never becomes false, your loop runs forever. Always make sure something inside the loop changes the condition, or use <code>break</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 32: FOR RANGE -->
+<div class="slide" data-section="Loops">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">for — Form 3 (range)</div>
+      <h2>for range — The Elegant Iterator</h2>
+      <p class="sub">Iterate over slices, maps, strings, channels. The cleanest way to loop over collections.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// Range over a slice</span>
+    applicants := []<span class="t">string</span>{<span class="s">"Alice"</span>, <span class="s">"Bob"</span>, <span class="s">"Carol"</span>}
+    <span class="k">for</span> i, name := <span class="k">range</span> applicants {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%d: %s\n"</span>, i, name)
+    }
+    <span class="c">// 0: Alice   1: Bob   2: Carol</span>
+
+    <span class="c">// Index only (ignore value)</span>
+    <span class="k">for</span> i := <span class="k">range</span> applicants {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Position:"</span>, i)
+    }
+
+    <span class="c">// Value only (ignore index with _)</span>
+    <span class="k">for</span> _, name := <span class="k">range</span> applicants {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Reviewing:"</span>, name)
+    }
+
+    <span class="c">// Range over a map</span>
+    scores := <span class="k">map</span>[<span class="t">string</span>]<span class="t">int</span>{
+        <span class="s">"Alice"</span>: <span class="n">810</span>, <span class="s">"Bob"</span>: <span class="n">650</span>, <span class="s">"Carol"</span>: <span class="n">770</span>,
+    }
+    <span class="k">for</span> name, score := <span class="k">range</span> scores {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"%s: %d → %s\n"</span>,
+            name, score, loanTier(score))
+    }
+
+    <span class="c">// Range over a string (gives runes!)</span>
+    <span class="k">for</span> i, ch := <span class="k">range</span> <span class="s">"Go 🐹"</span> {
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"[%d] %c\n"</span>, i, ch)
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-green" style="margin-bottom:0.9rem">
+          <h4>🎯 range returns two values</h4>
+          <p>
+            For slices: <strong>index, value</strong><br/>
+            For maps: <strong>key, value</strong><br/>
+            For strings: <strong>byte-index, rune</strong><br/>
+            For channels: <strong>value</strong> (one item)
+          </p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>🗑️ The blank identifier _</h4>
+          <p>Go requires you to use every declared variable. Use <code>_</code> to discard a value you don't need — <code>for _, v := range ...</code></p>
+        </div>
+        <div class="card accent-red">
+          <h4>⚠️ Map order is random!</h4>
+          <p>Ranging over a map gives keys in a different order every run. This is intentional in Go. Sort the keys first if you need consistent order.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 33: CONTINUE & BREAK -->
+<div class="slide" data-section="Loops">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip green">Loop Control</div>
+      <h2>continue & break</h2>
+      <p class="sub">Two ways to control loop flow — skip an iteration, or stop the loop entirely.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">func</span> <span class="fn">main</span>() {
+    applicants := []<span class="t">string</span>{
+        <span class="s">"Alice"</span>, <span class="s">"Bob"</span>, <span class="s">"BLOCKED"</span>, <span class="s">"Carol"</span>, <span class="s">"David"</span>,
+    }
+    scores := []<span class="t">int</span>{<span class="n">810</span>, <span class="n">650</span>, <span class="n">0</span>, <span class="n">770</span>, <span class="n">590</span>}
+
+    <span class="c">// continue — skip this iteration, keep looping</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"=== REVIEWING (skip denied) ==="</span>)
+    <span class="k">for</span> i, name := <span class="k">range</span> applicants {
+        <span class="k">if</span> scores[i] < <span class="n">700</span> {
+            <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Skipping %s (score too low)\n"</span>, name)
+            <span class="k">continue</span>  <span class="c">// skip to next iteration</span>
+        }
+        <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"✅ Approving %s\n"</span>, name)
+    }
+
+    <span class="c">// break — stop the entire loop</span>
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"\n=== FIND FIRST BLOCKED ==="</span>)
+    <span class="k">for</span> _, name := <span class="k">range</span> applicants {
+        <span class="k">if</span> name == <span class="s">"BLOCKED"</span> {
+            <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"🚨 ALERT: Blocked applicant found!"</span>)
+            <span class="k">break</span>  <span class="c">// stop loop immediately</span>
+        }
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Checking:"</span>, name)
+    }
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Done checking."</span>)
+}
+      </div>
+      <div class="col">
+        <div class="before-after" style="display:block">
+          <div class="card accent-go" style="margin-bottom:0.9rem">
+            <h4>⏩ continue</h4>
+            <p>Skips the <strong>rest of the current iteration</strong> and immediately goes to the next one. Use when you want to "ignore this one but keep going".</p>
+          </div>
+          <div class="card accent-red" style="margin-bottom:0.9rem">
+            <h4>🛑 break</h4>
+            <p>Immediately <strong>exits the loop entirely</strong>. Code after the loop continues normally. Use when you've found what you need and don't need to keep searching.</p>
+          </div>
+          <div class="card accent-yellow">
+            <h4>🏷️ Labeled break (advanced)</h4>
+            <p>With nested loops, <code>break</code> only exits the inner loop. Use a label to break the outer loop: <code>outer: for { for { break outer } }</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  SECTION 4 — FUNCTIONS
+══════════════════════════════════════ -->
+
+<!-- SLIDE 34: SECTION DIVIDER -->
+<div class="slide section-divider" data-section="Functions">
+  <div class="sec-emoji fade-1">⚙️</div>
+  <div class="sec-num fade-2">04</div>
+  <div class="sec-title fade-3">Functions</div>
+  <div class="sec-sub fade-4">Write once, use anywhere. The reusability superpower.</div>
+</div>
+
+<!-- SLIDE 35: THE PROBLEM — REPEATED CODE -->
+<div class="slide" data-section="Functions">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip red">The Problem</div>
+      <h2>Code Without Functions 😩</h2>
+      <p class="sub">Imagine you need to check loan approval for 5 different applicants...</p>
+    </div>
+    <div class="before-after fade-2">
+      <div class="ba-col before">
+        <div class="ba-header">❌ WITHOUT functions — painful</div>
+        <div class="code-block" style="font-size:0.77rem">
+<span class="c">// Applicant 1: Alice</span>
+aliceEmployed := <span class="k">true</span>
+aliceScore := <span class="n">810</span>
+<span class="k">if</span> aliceEmployed && aliceScore > <span class="n">750</span> {
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Alice: APPROVED"</span>)
+} <span class="k">else</span> {
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Alice: DENIED"</span>)
+}
+
+<span class="c">// Applicant 2: Bob</span>
+bobEmployed := <span class="k">true</span>
+bobScore := <span class="n">650</span>
+<span class="k">if</span> bobEmployed && bobScore > <span class="n">750</span> {
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Bob: APPROVED"</span>)
+} <span class="k">else</span> {
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Bob: DENIED"</span>)
+}
+
+<span class="c">// ... repeat this for Carol, David, Eve</span>
+<span class="c">// ... copy-paste 3 more times 😭</span>
+<span class="c">// ... change the bug in 5 places 😡</span>
+        </div>
+      </div>
+      <div class="ba-col after">
+        <div class="ba-header">✅ WITH a function — beautiful</div>
+        <div class="code-block" style="font-size:0.77rem">
+<span class="c">// Write the logic ONCE</span>
+<span class="k">func</span> <span class="fn">checkLoan</span>(name <span class="t">string</span>, employed <span class="t">bool</span>, score <span class="t">int</span>) {
+    <span class="k">if</span> employed && score > <span class="n">750</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(name + <span class="s">": APPROVED ✅"</span>)
+    } <span class="k">else</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(name + <span class="s">": DENIED ❌"</span>)
+    }
+}
+
+<span class="c">// Call it for everyone — 1 clean line each</span>
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="fn">checkLoan</span>(<span class="s">"Alice"</span>, <span class="k">true</span>,  <span class="n">810</span>) <span class="c">// APPROVED</span>
+    <span class="fn">checkLoan</span>(<span class="s">"Bob"</span>,   <span class="k">true</span>,  <span class="n">650</span>) <span class="c">// DENIED</span>
+    <span class="fn">checkLoan</span>(<span class="s">"Carol"</span>, <span class="k">true</span>,  <span class="n">770</span>) <span class="c">// APPROVED</span>
+    <span class="fn">checkLoan</span>(<span class="s">"David"</span>, <span class="k">false</span>, <span class="n">800</span>) <span class="c">// DENIED</span>
+    <span class="fn">checkLoan</span>(<span class="s">"Eve"</span>,   <span class="k">true</span>,  <span class="n">790</span>) <span class="c">// APPROVED</span>
+}
+<span class="c">// Fix a bug? Change ONE place. Not 5. 🎉</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 36: FUNCTION SYNTAX -->
+<div class="slide" data-section="Functions">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">func syntax</div>
+      <h2>Anatomy of a Function</h2>
+      <p class="sub">Every part of a Go function declaration, labeled and explained.</p>
+    </div>
+    <div class="fade-2" style="background:var(--code-bg); border-radius:14px; padding:2rem 2.5rem; margin-bottom:1.5rem; font-family:var(--code-font); font-size:clamp(0.9rem,1.8vw,1.15rem); line-height:2.4">
+      <div>
+        <span style="color:#6272a4; font-size:0.7em; display:block; margin-bottom:0.3rem">①keyword  ②name       ③parameters              ④return type</span>
+        <span class="k">func</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">checkLoan</span>(<span style="color:#8be9fd">name <span class="t">string</span>, employed <span class="t">bool</span>, score <span class="t">int</span></span>)&nbsp;<span class="t">string</span>&nbsp;{
+      </div>
+      <div style="padding-left:2.5rem; color:#cdd6f4">
+        <span style="color:#6272a4; font-size:0.7em">⑤ function body</span><br/>
+        <span class="k">if</span> employed && score &gt; <span class="n">750</span> { <span class="k">return</span> <span class="s">"APPROVED"</span> }<br/>
+        <span class="k">return</span> <span class="s">"DENIED"</span>
+      </div>
+      <div>}</div>
+    </div>
+    <div class="three-col fade-3">
+      <div class="card accent-go">
+        <h4>① func keyword</h4>
+        <p>Required. Tells Go "this is a function". Short for function — Rob Pike hates typing.</p>
+      </div>
+      <div class="card accent-yellow">
+        <h4>② Function Name</h4>
+        <p>By convention: <code>camelCase</code>. Exported (public) functions start with uppercase: <code>CheckLoan</code>. Private: lowercase <code>checkLoan</code>.</p>
+      </div>
+      <div class="card accent-green">
+        <h4>③ Parameters</h4>
+        <p>Inputs the function needs. Format: <code>name type</code>. Multiple params separated by commas.</p>
+      </div>
+      <div class="card accent-go">
+        <h4>④ Return Type</h4>
+        <p>What type the function gives back. Can be omitted if nothing is returned. Can be multiple types: <code>(string, error)</code></p>
+      </div>
+      <div class="card accent-yellow">
+        <h4>⑤ Function Body</h4>
+        <p>The actual logic. Must use <code>return</code> if a return type is declared. Opening brace MUST be on the same line as <code>func</code>.</p>
+      </div>
+      <div class="card accent-red">
+        <h4>⚠️ Go Rule</h4>
+        <p>Every declared variable and import MUST be used, or it won't compile. Go is strict. It cares about clean code.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 37: PARAMETERS VS ARGUMENTS -->
+<div class="slide" data-section="Functions">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Parameters vs Arguments</div>
+      <h2>What's the Difference?</h2>
+      <p class="sub">Everyone gets these confused. Let's settle it once and for all with our bank example.</p>
+    </div>
+    <div class="two-col fade-2" style="align-items:center">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="c">// ─── DEFINITION ──────────────────────────</span>
+<span class="c">//            PARAMETERS ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓</span>
+<span class="k">func</span> <span class="fn">checkLoan</span>(name <span class="t">string</span>, score <span class="t">int</span>) <span class="t">string</span> {
+    <span class="k">if</span> score >= <span class="n">750</span> {
+        <span class="k">return</span> name + <span class="s">": APPROVED ✅"</span>
+    }
+    <span class="k">return</span> name + <span class="s">": DENIED ❌"</span>
+}
+
+<span class="c">// ─── CALLING ─────────────────────────────</span>
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">//              ARGUMENTS ↓↓↓↓↓↓↓↓↓</span>
+    result := <span class="fn">checkLoan</span>(<span class="s">"Alice"</span>, <span class="n">810</span>)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(result)
+
+    <span class="c">// Can also pass variables as arguments</span>
+    applicantName  := <span class="s">"Bob"</span>
+    applicantScore := <span class="n">650</span>
+    result2 := <span class="fn">checkLoan</span>(applicantName, applicantScore)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(result2)
+}
+      </div>
+      <div class="col" style="gap:1.2rem">
+        <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe); border:2px solid #93c5fd; border-radius:14px; padding:1.5rem; text-align:center">
+          <div style="font-size:2.5rem; margin-bottom:0.5rem">📋</div>
+          <div style="font-family:var(--code-font); font-size:1.2rem; color:#1d4ed8; font-weight:700; margin-bottom:0.5rem">Parameters</div>
+          <p>The <strong>placeholder variables</strong> in the function definition. Like blanks in a form. They describe what the function expects.</p>
+          <div style="margin-top:0.7rem; background:#fff; border-radius:8px; padding:0.5rem; font-family:var(--code-font); font-size:0.85rem; color:#1d4ed8">func f(<strong>name string</strong>, <strong>score int</strong>)</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7); border:2px solid #86efac; border-radius:14px; padding:1.5rem; text-align:center">
+          <div style="font-size:2.5rem; margin-bottom:0.5rem">📨</div>
+          <div style="font-family:var(--code-font); font-size:1.2rem; color:#15803d; font-weight:700; margin-bottom:0.5rem">Arguments</div>
+          <p>The <strong>actual values</strong> you pass when calling the function. Like filling in the form blanks.</p>
+          <div style="margin-top:0.7rem; background:#fff; border-radius:8px; padding:0.5rem; font-family:var(--code-font); font-size:0.85rem; color:#15803d">checkLoan(<strong>"Alice"</strong>, <strong>810</strong>)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 38: RETURN VALUES -->
+<div class="slide" data-section="Functions">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Return Values</div>
+      <h2>Getting Results Back</h2>
+      <p class="sub">Functions can give values back to the caller. This is how you get results from your logic.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="c">// Returns a string</span>
+<span class="k">func</span> <span class="fn">loanDecision</span>(score <span class="t">int</span>) <span class="t">string</span> {
+    <span class="k">if</span> score >= <span class="n">750</span> { <span class="k">return</span> <span class="s">"APPROVED"</span> }
+    <span class="k">return</span> <span class="s">"DENIED"</span>
+}
+
+<span class="c">// Returns an int</span>
+<span class="k">func</span> <span class="fn">calculateInterest</span>(amount <span class="t">float64</span>, rate <span class="t">float64</span>) <span class="t">float64</span> {
+    <span class="k">return</span> amount * rate / <span class="n">100</span>
+}
+
+<span class="c">// No return value (void)</span>
+<span class="k">func</span> <span class="fn">printStatus</span>(name <span class="t">string</span>) {
+    <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Processing:"</span>, name)
+    <span class="c">// no return statement needed</span>
+}
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// Use the returned value</span>
+    decision := <span class="fn">loanDecision</span>(<span class="n">800</span>)
+    <span class="p">fmt</span>.<span class="fn">Println</span>(decision)  <span class="c">// APPROVED</span>
+
+    interest := <span class="fn">calculateInterest</span>(<span class="n">50000</span>, <span class="n">5.5</span>)
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Annual interest: $%.2f\n"</span>, interest)
+    <span class="c">// Annual interest: $2750.00</span>
+
+    <span class="fn">printStatus</span>(<span class="s">"Alice"</span>)  <span class="c">// Processing: Alice</span>
+}
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>📤 return keyword</h4>
+          <p>Use <code>return value</code> to send a result back. The function stops executing immediately when <code>return</code> is hit.</p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>🎯 Return type in signature</h4>
+          <p>Declare what you'll return in the function signature. If you say you'll return a <code>string</code>, Go forces you to return one.</p>
+        </div>
+        <div class="card accent-green">
+          <h4>🤫 No return = void</h4>
+          <p>If your function just does something without giving back a value (like printing), omit the return type entirely. No need for <code>void</code> like in Java.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 39: MULTIPLE RETURNS -->
+<div class="slide" data-section="Functions">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip">Multiple Returns</div>
+      <h2>Go's Killer Feature ⚡</h2>
+      <p class="sub">Functions can return multiple values. Most commonly used to return a result AND an error. This is how Go handles errors without exceptions.</p>
+    </div>
+    <div class="two-col fade-2">
+      <div class="code-block">
+        <span class="lang">go</span>
+<span class="k">import</span> (<span class="s">"fmt"</span>; <span class="s">"errors"</span>)
+
+<span class="c">// Returns (result, error) — the Go pattern</span>
+<span class="k">func</span> <span class="fn">approveLoan</span>(name <span class="t">string</span>, score <span class="t">int</span>,
+                  employed <span class="t">bool</span>) (<span class="t">float64</span>, <span class="t">error</span>) {
+
+    <span class="k">if</span> !employed {
+        <span class="k">return</span> <span class="n">0</span>, <span class="p">errors</span>.<span class="fn">New</span>(<span class="s">"must be employed"</span>)
+    }
+    <span class="k">if</span> score < <span class="n">650</span> {
+        <span class="k">return</span> <span class="n">0</span>, <span class="p">fmt</span>.<span class="fn">Errorf</span>(<span class="s">"score %d too low (min 650)"</span>, score)
+    }
+
+    amount := <span class="t">float64</span>(score) * <span class="n">100</span>  <span class="c">// simple formula</span>
+    <span class="k">return</span> amount, <span class="k">nil</span>  <span class="c">// nil = no error</span>
+}
+
+<span class="k">func</span> <span class="fn">main</span>() {
+    <span class="c">// ALWAYS check the error!</span>
+    amount, err := <span class="fn">approveLoan</span>(<span class="s">"Alice"</span>, <span class="n">810</span>, <span class="k">true</span>)
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Error:"</span>, err)
+        <span class="k">return</span>
+    }
+    <span class="p">fmt</span>.<span class="fn">Printf</span>(<span class="s">"Approved! Amount: $%.0f\n"</span>, amount)
+
+    _, err2 := <span class="fn">approveLoan</span>(<span class="s">"Bob"</span>, <span class="n">500</span>, <span class="k">true</span>)
+    <span class="k">if</span> err2 != <span class="k">nil</span> {
+        <span class="p">fmt</span>.<span class="fn">Println</span>(<span class="s">"Bob rejected:"</span>, err2)
+    }
+}
+      </div>
+      <div class="col">
+        <div class="card accent-go" style="margin-bottom:0.9rem">
+          <h4>📐 Multiple return syntax</h4>
+          <p>Wrap return types in parentheses: <code>func f() (int, error)</code>. Return with: <code>return 42, nil</code></p>
+        </div>
+        <div class="card accent-yellow" style="margin-bottom:0.9rem">
+          <h4>🚦 The error convention</h4>
+          <p>By convention, the last return value is the error. <code>nil</code> means no error. This is how ALL Go standard library functions work.</p>
+        </div>
+        <div class="card accent-red">
+          <h4>⚠️ ALWAYS check errors</h4>
+          <p>If you ignore the error with <code>_, err</code> or just don't check it, you might be working with garbage data. Go makes error handling explicit — on purpose.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 40: FUNCTIONS IN OTHER LANGUAGES -->
+<div class="slide" data-section="Functions">
+  <div class="slide-inner">
+    <div class="slide-header fade-1">
+      <div class="chip purple">Cross-Language Comparison</div>
+      <h2>The Same Function, 4 Ways</h2>
+      <p class="sub">Same logic. Different languages. Spot the differences — and appreciate Go's clarity.</p>
+    </div>
+    <div class="lang-grid fade-2">
+      <div class="lang-box go">
+        <div class="lang-header">🐹 Go</div>
+        <div class="lang-code">
+<span class="k">func</span> <span class="fn">checkLoan</span>(
+  name <span class="t">string</span>,
+  score <span class="t">int</span>,
+) <span class="t">string</span> {
+  <span class="k">if</span> score >= <span class="n">750</span> {
+    <span class="k">return</span> name +
+      <span class="s">": APPROVED ✅"</span>
+  }
+  <span class="k">return</span> name +
+    <span class="s">": DENIED ❌"</span>
+}
+
+<span class="c">// Call:</span>
+result := <span class="fn">checkLoan</span>(
+  <span class="s">"Alice"</span>, <span class="n">810</span>)
+        </div>
+      </div>
+      <div class="lang-box py">
+        <div class="lang-header">🐍 Python</div>
+        <div class="lang-code">
+<span style="color:#ff79c6">def</span> <span style="color:#8be9fd">check_loan</span>(
+  name: <span style="color:#50fa7b">str</span>,
+  score: <span style="color:#50fa7b">int</span>
+) -> <span style="color:#50fa7b">str</span>:
+  <span style="color:#ff79c6">if</span> score >= <span style="color:#bd93f9">750</span>:
+    <span style="color:#ff79c6">return</span> <span style="color:#f1fa8c">f"{name}:
+    APPROVED ✅"</span>
+  <span style="color:#ff79c6">return</span> <span style="color:#f1fa8c">f"{name}:
+    DENIED ❌"</span>
+
+<span style="color:#6272a4"># Call:</span>
+result = <span style="color:#8be9fd">check_loan</span>(
+  <span style="color:#f1fa8c">"Alice"</span>, <span style="color:#bd93f9">810</span>)
+        </div>
+      </div>
+      <div class="lang-box js">
+        <div class="lang-header">🟨 JavaScript</div>
+        <div class="lang-code" style="color:#111">
+<span style="color:#0000a0">function</span> <span style="color:#0055aa">checkLoan</span>(
+  name,
+  score
+) {
+  <span style="color:#0000a0">if</span> (score >= <span style="color:#006600">750</span>) {
+    <span style="color:#0000a0">return</span>
+      <span style="color:#006600">`${name}:
+      APPROVED ✅`</span>
+  }
+  <span style="color:#0000a0">return</span>
+    <span style="color:#006600">`${name}: DENIED ❌`</span>
+}
+
+<span style="color:#555">// Call:</span>
+result = <span style="color:#0055aa">checkLoan</span>(
+  <span style="color:#006600">"Alice"</span>, <span style="color:#000066">810</span>)
+        </div>
+      </div>
+      <div class="lang-box java">
+        <div class="lang-header">☕ Java</div>
+        <div class="lang-code">
+<span style="color:#ff79c6">public static</span>
+<span style="color:#50fa7b">String</span>
+<span style="color:#8be9fd">checkLoan</span>(
+  <span style="color:#50fa7b">String</span> name,
+  <span style="color:#50fa7b">int</span> score
+) {
+  <span style="color:#ff79c6">if</span> (score >= <span style="color:#bd93f9">750</span>) {
+    <span style="color:#ff79c6">return</span> name +
+      <span style="color:#f1fa8c">": APPROVED"</span>;
+  }
+  <span style="color:#ff79c6">return</span> name +
+    <span style="color:#f1fa8c">": DENIED"</span>;
+}
+<span style="color:#6272a4">// Call:</span>
+result = <span style="color:#8be9fd">checkLoan</span>(
+  <span style="color:#f1fa8c">"Alice"</span>, <span style="color:#bd93f9">810</span>);
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box fade-3" style="margin-top:1rem">
+      <div class="hb-icon">🏆</div>
+      <div class="hb-text">Go is <strong>concise like Python</strong> but <strong>type-safe like Java</strong>. No <code>public static</code> noise. No <code>def</code>. Just <code>func</code>. Clear. Fast. Readable. That's the Go philosophy.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  FINAL SLIDE
+══════════════════════════════════════ -->
+
+<!-- SLIDE 41: SUMMARY -->
+<div class="slide slide-title" data-section="Summary">
+  <div class="title-eyebrow fade-1">You made it! 🎉</div>
+  <h1 class="fade-2">You're a<br/><span class="go-accent">Go Developer</span><br/>Now 🐹</h1>
+  <p class="title-sub fade-3">You covered Data Types, Conditionals, Loops, and Functions.<br/>That's the foundation of every Go program ever written.</p>
+  <div class="title-badges fade-4">
+    <span class="badge-pill">🔢 int · float · string</span>
+    <span class="badge-pill">✅ bool · byte · rune</span>
+    <span class="badge-pill">🤔 if · else · switch</span>
+    <span class="badge-pill">🔁 for · range · break</span>
+    <span class="badge-pill">⚙️ func · params · return</span>
+  </div>
+  <div class="fade-4" style="margin-top:1.8rem; font-family:var(--code-font); color:#334155; font-size:1rem; background:rgba(255,255,255,0.08); padding:0.8rem 2rem; border-radius:10px; border:1px solid rgba(255,255,255,0.1)">
+    go build -o awesome ./you
+  </div>
+</div>
+
+
+</div><!-- /track -->
+</div><!-- /viewport -->
+
+<!-- BOTTOM NAV -->
+<div id="bottom-nav">
+  <button class="nav-btn" id="btn-prev">← Prev</button>
+  <div class="nav-dots" id="nav-dots"></div>
+  <button class="nav-btn" id="btn-next">Next →</button>
+</div>
+
+<script src="js/deck.js"></script>
+</body>
+</html>
